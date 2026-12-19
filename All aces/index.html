@@ -363,10 +363,12 @@ footer{border-top:1px solid rgba(0,0,0,.08)}
 <div class="c-row"><div class="c-ic fbi"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"></path></svg></div><div><small>Facebook</small><a href="https://www.facebook.com/profile.php?id=61582466481193" target="_blank" rel="noopener">Follow us on Facebook</a></div></div>
 </div>
 </div>
-<form id="quote-form" action="https://formsubmit.co/jian.sun@xtra.co.nz" method="POST" novalidate>
-<input type="hidden" name="_subject" value="New quote request – All Aces website">
-<input type="hidden" name="_template" value="table">
-<div class="hp" aria-hidden="true"><label for="q-hp">Leave empty</label><input id="q-hp" type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
+<form id="quote-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+<input type="hidden" name="access_key" value="e57e7b34-1bf3-409e-a6ff-962e573c1bde">
+<input type="hidden" name="subject" value="New quote request – All Aces website">
+<input type="hidden" name="from_name" value="All Aces website">
+<input type="hidden" name="redirect" value="https://allacescarpetcleaning.co.nz/#contact">
+<div class="hp" aria-hidden="true"><label for="q-hp">Leave empty</label><input id="q-hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></div>
 <div class="row2">
 <div class="fld"><label for="q-name">Name</label><input id="q-name" name="name" type="text" autocomplete="name" required></div>
 <div class="fld"><label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" autocomplete="tel" required></div>
@@ -400,13 +402,12 @@ document.addEventListener('click',function(){closeAll(null);});
 document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){closeAll(null);}});
 var f=document.getElementById('quote-form'),st=document.getElementById('form-status'),btn=f.querySelector('button[type=submit]');
 f.addEventListener('submit',function(ev){
-ev.preventDefault();if(f.elements['_honey'].value)return;
+ev.preventDefault();if(f.elements['botcheck'].checked)return;
 if(!f.elements['name'].value.trim()||!f.elements['phone'].value.trim()){st.className='err';st.textContent='Please enter your name and phone number.';(f.elements['name'].value.trim()?f.elements['phone']:f.elements['name']).focus();return;}
-var fd=new FormData();['name','phone','email','service','message'].forEach(function(n){fd.append(n,f.elements[n].value);});
-fd.append('_subject','New quote request: '+f.elements['service'].value+' – All Aces website');fd.append('_template','table');if(f.elements['email'].value)fd.append('_replyto',f.elements['email'].value);
-btn.disabled=true;btn.textContent='Sending…';st.className='';st.textContent='Sending your request, please wait a few seconds…';
-var ac=('AbortController' in window)?new AbortController():null;var tm=setTimeout(function(){if(ac)ac.abort();},45000);
-fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{'Accept':'application/json'},body:fd,signal:ac?ac.signal:undefined})
+var fd=new FormData(f);fd.delete('redirect');fd.set('subject','New quote request: '+f.elements['service'].value+' – All Aces website');if(f.elements['email'].value)fd.set('replyto',f.elements['email'].value);
+btn.disabled=true;btn.textContent='Sending…';st.className='';st.textContent='Sending…';
+var ac=('AbortController' in window)?new AbortController():null;var tm=setTimeout(function(){if(ac)ac.abort();},20000);
+fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:fd,signal:ac?ac.signal:undefined})
 .then(function(r){return r.json();})
 .then(function(j){if(j&&(j.success===true||j.success==='true')){st.className='ok';st.textContent='Thanks! Your request has been sent. We’ll get back to you soon.';f.reset();}else{throw new Error();}})
 .catch(function(){st.className='err';st.textContent='Sorry, the message could not be sent. Please call us on 021 659 782.';})

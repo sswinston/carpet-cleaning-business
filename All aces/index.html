@@ -402,14 +402,15 @@ var f=document.getElementById('quote-form'),st=document.getElementById('form-sta
 f.addEventListener('submit',function(ev){
 ev.preventDefault();if(f.elements['_honey'].value)return;
 if(!f.elements['name'].value.trim()||!f.elements['phone'].value.trim()){st.className='err';st.textContent='Please enter your name and phone number.';(f.elements['name'].value.trim()?f.elements['phone']:f.elements['name']).focus();return;}
-var d={};['name','phone','email','service','message'].forEach(function(n){d[n]=f.elements[n].value;});
-d._subject='New quote request: '+d.service+' – All Aces website';d._template='table';if(d.email)d._replyto=d.email;
-btn.disabled=true;btn.textContent='Sending…';st.className='';st.textContent='';
-fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
+var fd=new FormData();['name','phone','email','service','message'].forEach(function(n){fd.append(n,f.elements[n].value);});
+fd.append('_subject','New quote request: '+f.elements['service'].value+' – All Aces website');fd.append('_template','table');if(f.elements['email'].value)fd.append('_replyto',f.elements['email'].value);
+btn.disabled=true;btn.textContent='Sending…';st.className='';st.textContent='Sending your request, please wait a few seconds…';
+var ac=('AbortController' in window)?new AbortController():null;var tm=setTimeout(function(){if(ac)ac.abort();},45000);
+fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{'Accept':'application/json'},body:fd,signal:ac?ac.signal:undefined})
 .then(function(r){return r.json();})
 .then(function(j){if(j&&(j.success===true||j.success==='true')){st.className='ok';st.textContent='Thanks! Your request has been sent. We’ll get back to you soon.';f.reset();}else{throw new Error();}})
 .catch(function(){st.className='err';st.textContent='Sorry, the message could not be sent. Please call us on 021 659 782.';})
-.then(function(){btn.disabled=false;btn.textContent='Request a quote';});
+.then(function(){clearTimeout(tm);btn.disabled=false;btn.textContent='Request a quote';});
 });
 })();
 </script>

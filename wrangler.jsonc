@@ -1,0 +1,8 @@
+{
+  // Cloudflare Workers static site for allacescarpetcleaning.co.nz
+  "name": "carpet-cleaning-christchurch",
+  "compatibility_date": "2026-12-19",
+  "assets": {
+    "directory": "./All aces"
+  }
+}

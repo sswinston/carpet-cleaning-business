@@ -376,7 +376,7 @@ footer{border-top:1px solid rgba(0,0,0,.08)}
 <div class="fld"><label for="q-email">Email (optional)</label><input id="q-email" name="email" type="email" autocomplete="email"></div>
 <div class="fld"><label for="q-service">Service</label><select id="q-service" name="service"><option>Home carpet cleaning</option><option>Commercial carpet cleaning</option><option>Upholstery cleaning</option><option>Stain removal</option><option>Flood restoration</option><option>House cleaning</option><option>End of tenancy cleaning</option><option>Window cleaning</option><option>Oven cleaning</option></select></div>
 <div class="fld"><label for="q-msg">Message</label><textarea id="q-msg" name="message" rows="4"></textarea></div>
-<button type="submit" class="btn btn-primary">Request a quote</button>
+<button type="submit" class="btn btn-primary">Submit</button>
 <p id="form-status" role="status" aria-live="polite"></p>
 </form>
 </div>
@@ -411,7 +411,7 @@ fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:fd,sign
 .then(function(r){return r.json();})
 .then(function(j){if(j&&(j.success===true||j.success==='true')){st.className='ok';st.textContent='Thanks! Your request has been sent. We’ll get back to you soon.';f.reset();}else{throw new Error();}})
 .catch(function(){st.className='err';st.textContent='Sorry, the message could not be sent. Please call us on 021 659 782.';})
-.then(function(){clearTimeout(tm);btn.disabled=false;btn.textContent='Request a quote';});
+.then(function(){clearTimeout(tm);btn.disabled=false;btn.textContent='Submit';});
 });
 })();
 </script>

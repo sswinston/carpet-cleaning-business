@@ -415,15 +415,15 @@ fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:fd,sign
 </script>
 <script>
 /* Visitor statistics (Cloudflare Web Analytics), loaded after the page has finished.
-   Skipped when Cloudflare has already added its own copy to the page. */
+   Skipped when Cloudflare has already added its own copy to the page.
+   The closing body/html tags are left out on purpose (valid HTML): Cloudflare adds
+   its own, earlier-loading copy in front of a closing body tag. */
 addEventListener('load',function(){
 var go=function(){if(document.querySelector('script[data-cf-beacon]'))return;
 var s=document.createElement('script');s.type='module';s.fetchPriority='low';
 s.src='https://static.cloudflareinsights.com/beacon.min.js';
-s.setAttribute('data-cf-beacon','{"token":"313537f8aae7458c8a7e1ca6b86fb6ba"}');
+s.setAttribute('data-cf-beacon','{"version":"2024.11.0","token":"313537f8aae7458c8a7e1ca6b86fb6ba","r":1,"spa":2}');
 document.body.appendChild(s);};
 if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:2000});else setTimeout(go,1);
 });
 </script>
-</body>
-</html>

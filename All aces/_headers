@@ -1,2 +1,4 @@
 /img/*
   Cache-Control: public, max-age=2592000
+/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform

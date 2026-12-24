@@ -40,12 +40,14 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);backdro
 .hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-top:10px;padding-bottom:10px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px}
 .logo-mark{width:30px;height:30px;border-radius:9px;background:#0071CE;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700}
-.logo-txt{font-size:18px;font-weight:700;letter-spacing:.01em}.logo-txt span{font-weight:400}
+.logo-txt{font-size:20px;font-weight:700;letter-spacing:.01em}.logo-txt span{font-weight:400}
 nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px}
-nav a{font-size:14px;text-decoration:none;min-height:44px;display:flex;align-items:center}
+nav a{font-size:16px;text-decoration:none;min-height:44px;display:flex;align-items:center}
 nav .fb{width:44px;justify-content:center;color:#1877F2}
-nav .btn{min-height:44px;padding:0 20px;font-size:14px}
-@media (max-width:600px){nav{gap:4px 14px;width:100%;justify-content:space-between}nav .hide-s{display:none}nav .btn{padding:0 16px}}
+nav .btn{min-height:44px;padding:0 22px;font-size:16px}
+@media (max-width:600px){.logo-txt{font-size:18px}nav{gap:4px 8px;width:100%;justify-content:space-between}nav a,nav .btn{font-size:14px}nav .hide-s{display:none}nav .btn{padding:0 14px}nav .fb{position:absolute;top:10px;right:14px}}
+@media (max-width:380px){nav{gap:4px 6px}nav a,nav .btn{font-size:13px}nav .btn{padding:0 11px}}
+@media (max-width:345px){.logo-txt{font-size:15px}nav{gap:4px}nav a,nav .btn{font-size:12px}nav .btn{padding:0 9px}}
 /* hero */
 .hero{position:relative;overflow:hidden;background:#10212E;color:#fff}
 .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1.2s ease}
@@ -156,6 +158,7 @@ footer{border-top:1px solid rgba(0,0,0,.08)}
 <a href="#services">Services</a>
 <a href="#pricing">Pricing</a>
 <a class="hide-s" href="#faq">FAQ</a>
+<a href="/cleaning-tips">Cleaning Tips</a>
 <a class="fb" href="https://www.facebook.com/profile.php?id=61582466481193" target="_blank" rel="noopener" aria-label="All Aces Carpet Cleaning on Facebook"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"></path></svg></a>
 <a class="btn btn-primary" href="#contact">Book now</a>
 </nav>

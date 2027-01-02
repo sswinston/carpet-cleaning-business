@@ -30,6 +30,9 @@
 /author/admin /cleaning-guide 301
 /author/admin/ /cleaning-guide 301
 /cleaning-guide/upholstery-cleaning-methods /cleaning-guide/how-to-clean-a-sofa 301
+# Tag and category lists of the old blog
+/tag/* /cleaning-guide 301
+/category/* /cleaning-guide 301
 # Cleaning Tips was renamed Cleaning Guide
 /cleaning-tips /cleaning-guide 301
 /cleaning-tips/ /cleaning-guide 301
